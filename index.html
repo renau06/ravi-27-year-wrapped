@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ravi's 26th Year Wrapped</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: #181824;
-      color: #111111;
+      background-color: #10131a;
+      color: #111827;
       font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       justify-content: center;
@@ -18,76 +18,66 @@
       overflow: hidden;
     }
 
-    /* Mobile Story Container */
     #app {
       position: relative;
       width: 100%;
       max-width: 430px;
       height: 100vh;
       max-height: 880px;
-      background-color: #38b6ff;
-      background-image: radial-gradient(rgba(17, 17, 17, 0.14) 2px, transparent 2px);
-      background-size: 22px 22px;
+      background: linear-gradient(160deg, #38b6ff 0%, #2563eb 100%);
       overflow: hidden;
-      border: 4px solid #111111;
       border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      transition: background-color 0.35s ease;
+      transition: background 0.4s ease;
     }
 
     @media (max-width: 450px) {
-      #app { border-radius: 0; border: none; max-height: 100vh; }
+      #app { border-radius: 0; max-height: 100vh; }
     }
 
-    /* Slide-Specific Bright Cartoon Themes */
-    #app.theme-blue   { background-color: #38b6ff; }
-    #app.theme-yellow { background-color: #ffde59; }
-    #app.theme-coral  { background-color: #ff6b6b; }
-    #app.theme-mint   { background-color: #4ecdc4; }
-    #app.theme-lilac  { background-color: #b892ff; }
-    #app.theme-lime   { background-color: #9be564; }
+    #app.theme-blue   { background: linear-gradient(160deg, #38b6ff 0%, #2563eb 100%); }
+    #app.theme-yellow { background: linear-gradient(160deg, #fde047 0%, #f59e0b 100%); }
+    #app.theme-coral  { background: linear-gradient(160deg, #fb7185 0%, #f43f5e 100%); }
+    #app.theme-mint   { background: linear-gradient(160deg, #5eead4 0%, #14b8a6 100%); }
+    #app.theme-lilac  { background: linear-gradient(160deg, #c4b5fd 0%, #8b5cf6 100%); }
+    #app.theme-lime   { background: linear-gradient(160deg, #bef264 0%, #65a30d 100%); }
 
-    /* Decorative Floating Comic Shapes */
-    .doodle {
+    .glow-orb {
       position: absolute;
-      z-index: 1;
-      pointer-events: none;
-      animation: wiggle 4s ease-in-out infinite alternate;
-    }
-    .doodle-star {
-      top: 68px;
-      right: 22px;
-      font-size: 38px;
-      filter: drop-shadow(3px 3px 0px #111);
-    }
-    .doodle-blob {
-      bottom: -35px;
-      left: -35px;
-      width: 140px;
-      height: 140px;
-      background: #ffde59;
-      border: 3px solid #111;
-      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      opacity: 0.85;
-    }
-    .doodle-circle {
-      top: 110px;
-      left: -25px;
-      width: 75px;
-      height: 75px;
-      background: #ff6b6b;
-      border: 3px solid #111;
       border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .glow-orb-1 {
+      width: 220px;
+      height: 220px;
+      background: #ffffff;
+      top: -60px;
+      right: -50px;
+    }
+    .glow-orb-2 {
+      width: 180px;
+      height: 180px;
+      background: #fef08a;
+      bottom: 40px;
+      left: -60px;
     }
 
-    @keyframes wiggle {
-      0% { transform: rotate(-6deg) translateY(0px); }
-      100% { transform: rotate(8deg) translateY(-10px); }
+    .corner-emoji {
+      position: absolute;
+      top: 66px;
+      right: 22px;
+      font-size: 32px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: transform 0.3s ease;
     }
 
-    /* Story Progress Bars */
     .progress-container {
       position: relative;
       z-index: 10;
@@ -97,22 +87,20 @@
     }
     .progress-segment {
       flex: 1;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1.5px solid #111111;
-      border-radius: 99px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: #111111;
+      background: #ffffff;
       transition: width 0.25s ease;
     }
     .progress-segment.completed .progress-fill { width: 100%; }
-    .progress-segment.active .progress-fill { width: 100%; background: #ff5757; }
+    .progress-segment.active .progress-fill { width: 100%; background: #ffffff; }
 
-    /* Header Controls */
     .top-bar {
       position: relative;
       z-index: 10;
@@ -120,21 +108,20 @@
       justify-content: space-between;
       align-items: center;
       padding: 4px 16px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: #111111;
+      color: #111827;
     }
-    .top-badge {
-      background: #ffffff;
-      border: 2px solid #111111;
-      box-shadow: 2px 2px 0px #111111;
-      padding: 3px 10px;
-      border-radius: 99px;
+    .top-pill {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* Slides */
     .slides-wrapper {
       position: relative;
       z-index: 5;
@@ -142,7 +129,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 24px 56px;
+      padding: 18px 24px 54px;
       pointer-events: none;
     }
 
@@ -152,158 +139,140 @@
       justify-content: center;
       width: 100%;
       height: 100%;
-      animation: bounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: fadeSlideIn 0.38s ease forwards;
     }
     .slide.active { display: flex; }
 
-    @keyframes bounceIn {
-      from { opacity: 0; transform: scale(0.88) translateY(18px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cartoon Sticker Eyebrow */
     .eyebrow {
       display: inline-block;
       align-self: flex-start;
-      background: #ffffff;
-      color: #111111;
-      border: 2.5px solid #111111;
-      box-shadow: 3px 3px 0px #111111;
-      border-radius: 99px;
-      padding: 5px 14px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.88);
+      color: #111827;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       margin-bottom: 14px;
-      transform: rotate(-1.5deg);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
 
     h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.02;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
       color: #ffffff;
-      -webkit-text-stroke: 2px #111111;
-      text-shadow: 4px 4px 0px #111111;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
       margin-bottom: 16px;
     }
 
     h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 31px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #111111;
-      margin-bottom: 14px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: #111827;
+      margin-bottom: 12px;
     }
 
     .big-stat {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 58px;
-      font-weight: 700;
-      line-height: 1.02;
-      color: #ffde59;
-      -webkit-text-stroke: 2px #111111;
-      text-shadow: 4px 4px 0px #111111;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
       margin: 6px 0 14px;
-    }
-
-    /* Adjust big-stat fill on yellow background so it pops */
-    .theme-yellow .big-stat {
-      color: #ff5757;
     }
 
     p {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #111111;
-      margin-bottom: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #111827;
+      margin-bottom: 12px;
     }
 
-    /* White Comic Speech/Content Card */
-    .comic-card {
-      background: #ffffff;
-      border: 3px solid #111111;
-      box-shadow: 6px 6px 0px #111111;
+    .clean-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-radius: 22px;
       padding: 20px;
       margin: 6px 0 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
     }
 
     .pill {
       display: inline-block;
       align-self: flex-start;
-      background: #ffde59;
-      border: 2.5px solid #111111;
-      box-shadow: 4px 4px 0px #111111;
-      color: #111111;
-      padding: 9px 18px;
+      background: #ffffff;
+      color: #111827;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       margin-top: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 
-    /* Tap-to-Reveal Mystery Boxes */
     .reveal-wrapper {
       pointer-events: auto;
       position: relative;
       z-index: 30;
     }
     .reveal-box {
-      background: #ffde59;
-      border: 3px solid #111111;
-      box-shadow: 6px 6px 0px #111111;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px dashed rgba(17, 24, 39, 0.25);
       border-radius: 22px;
       padding: 28px 20px;
       text-align: center;
       cursor: pointer;
       margin: 10px 0;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      animation: bounceCard 1.8s infinite;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .theme-yellow .reveal-box { background: #ffffff; }
-    .reveal-box:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #111111; }
-    .reveal-box:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0px #111111; }
+    .reveal-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+    }
+    .reveal-box:active {
+      transform: scale(0.98);
+    }
     .reveal-box .tap-icon {
-      font-size: 38px;
+      font-size: 34px;
       margin-bottom: 8px;
       display: block;
     }
     .reveal-box .tap-label {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: #111111;
-    }
-
-    @keyframes bounceCard {
-      0%, 100% { transform: scale(1) rotate(-0.5deg); }
-      50% { transform: scale(1.03) rotate(0.5deg); }
+      color: #111827;
     }
 
     .reveal-content {
       display: none;
       pointer-events: none;
-      animation: popReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: softPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .reveal-wrapper.revealed { pointer-events: none; }
     .reveal-wrapper.revealed .reveal-box { display: none; }
     .reveal-wrapper.revealed .reveal-content { display: block; }
 
-    @keyframes popReveal {
-      0% { opacity: 0; transform: scale(0.65) rotate(-4deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    @keyframes softPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Lists & Cards */
     .card-list {
       display: flex;
       flex-direction: column;
@@ -314,11 +283,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #ffffff;
-      border: 2.5px solid #111111;
-      box-shadow: 4px 4px 0px #111111;
-      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 11px 15px;
       border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
     }
     .list-left {
       display: flex;
@@ -326,12 +295,10 @@
       gap: 12px;
     }
     .rank {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: #111111;
-      background: #ffde59;
-      border: 2px solid #111111;
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+      background: rgba(17, 24, 39, 0.08);
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -340,66 +307,61 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .item-title { font-weight: 800; font-size: 15px; color: #111111; }
-    .item-sub { font-size: 12px; font-weight: 700; color: #555555; }
+    .item-title { font-weight: 800; font-size: 15px; color: #111827; }
+    .item-sub { font-size: 12px; font-weight: 600; color: #4b5563; }
     .score {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      color: #111111;
-      background: #9be564;
-      border: 2px solid #111111;
-      padding: 3px 10px;
-      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #111827;
+      background: rgba(17, 24, 39, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .split-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin: 10px 0 16px;
+      margin: 10px 0 14px;
     }
     .stat-box {
-      background: #ffffff;
-      border: 3px solid #111111;
-      box-shadow: 5px 5px 0px #111111;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-radius: 20px;
       padding: 16px;
       text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
     }
     .stat-box .num {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 40px;
-      font-weight: 700;
-      color: #38b6ff;
-      -webkit-text-stroke: 1.5px #111111;
+      font-size: 38px;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.05;
     }
     .stat-box .label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #111111;
-      margin-top: 4px;
+      letter-spacing: 0.9px;
+      color: #4b5563;
+      margin-top: 5px;
     }
 
     .song-card {
-      background: #ffde59;
-      border: 3px solid #111111;
-      box-shadow: 5px 5px 0px #111111;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-radius: 18px;
       padding: 14px 16px;
       margin-top: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
     }
 
-    .sticker-emoji {
-      font-size: 46px;
-      margin-bottom: 8px;
+    .hero-emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
       display: inline-block;
-      filter: drop-shadow(3px 3px 0px #111111);
     }
 
-    /* Full-Screen Instagram Story Tap Zones */
     .tap-zone {
       position: absolute;
       top: 50px;
@@ -416,10 +378,10 @@
       z-index: 30;
       cursor: pointer;
       background: #ffffff;
+      transition: transform 0.15s ease;
     }
     .replay-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #111111;
+      transform: scale(0.97);
     }
 
     .footer-hint {
@@ -428,15 +390,14 @@
       width: 100%;
       text-align: center;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: rgba(17, 17, 17, 0.65);
+      color: rgba(255, 255, 255, 0.85);
       z-index: 10;
       pointer-events: none;
     }
 
-    /* Confetti Layer */
     #confetti-canvas {
       position: absolute;
       top: 0;
@@ -451,21 +412,18 @@
 <body>
 
 <div id="app" class="theme-blue">
-  <!-- Cartoon Background Shapes -->
-  <div class="doodle doodle-star" id="doodle-icon">✨</div>
-  <div class="doodle doodle-circle"></div>
-  <div class="doodle doodle-blob"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="corner-emoji" id="corner-emoji">✨</div>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Progress Bars -->
   <div class="progress-container" id="progress-bars"></div>
 
   <div class="top-bar">
-    <span class="top-badge">🎉 RAVI WRAPPED // 26</span>
-    <span class="top-badge" id="slide-counter">1 / 15</span>
+    <span class="top-pill">🎉 Ravi Wrapped // 26</span>
+    <span class="top-pill" id="slide-counter">1 / 15</span>
   </div>
 
-  <!-- Instagram Story Tap Areas -->
   <div class="tap-zone tap-prev" onclick="prevSlide()"></div>
   <div class="tap-zone tap-next" onclick="nextSlide()"></div>
 
@@ -474,17 +432,17 @@
     <!-- Slide 1 -->
     <div class="slide active" data-theme="theme-blue" data-emoji="🎂">
       <div class="eyebrow">2026 Edition</div>
-      <h1>Ravi's<br>26th Year<br>Wrapped!</h1>
-      <div class="comic-card">
+      <h1>Ravi's<br>26th Year<br>Wrapped</h1>
+      <div class="clean-card">
         <p style="margin-bottom: 0;">Ready to see everything you crushed this year?</p>
       </div>
-      <div class="pill">Tap right to start 👉</div>
+      <div class="pill">Tap right to start →</div>
     </div>
 
     <!-- Slide 2 -->
     <div class="slide" data-theme="theme-yellow" data-emoji="⚡">
       <div class="eyebrow">The Recap</div>
-      <div class="comic-card">
+      <div class="clean-card">
         <h2>365 days of hospital shifts, push days, international flights, and elite eats.</h2>
         <p style="margin-bottom: 0;">Let's check the stats.</p>
       </div>
@@ -493,10 +451,10 @@
     <!-- Slide 3 -->
     <div class="slide" data-theme="theme-mint" data-emoji="🩺">
       <div class="eyebrow">Future MD</div>
-      <p>You were married to the game for</p>
+      <p style="color: #ffffff;">You were married to the game for</p>
       <div class="big-stat">205,000+</div>
-      <h2>minutes!</h2>
-      <div class="comic-card">
+      <h2>minutes</h2>
+      <div class="clean-card">
         <p style="margin-bottom: 0;">Not a day missed of studying, 665+ hours in the hospital since August, and an Anki over-achiever.</p>
       </div>
       <div class="pill">🏆 Top 0.1% of future doctors</div>
@@ -505,49 +463,47 @@
     <!-- Slide 4 -->
     <div class="slide" data-theme="theme-coral" data-emoji="🏋️">
       <div class="eyebrow">Iron Therapy</div>
-      <p>You spent</p>
+      <p style="color: #ffffff;">You spent</p>
       <div class="big-stat">12,000+</div>
-      <h2>minutes in the gym!</h2>
+      <h2>minutes in the gym</h2>
     </div>
 
     <!-- Slide 5 -->
     <div class="slide" data-theme="theme-lilac" data-emoji="👀">
       <div class="eyebrow">Gym Habits</div>
-      <div class="comic-card">
+      <div class="clean-card">
         <h2 style="margin-bottom: 0;">And there was one muscle group you kept enjoying again, and again, and again...</h2>
       </div>
     </div>
 
-    <!-- Slide 6 (Tap to Reveal) -->
+    <!-- Slide 6 (Tap to Reveal -> Pull) -->
     <div class="slide" data-theme="theme-blue" data-emoji="💪">
       <div class="eyebrow">No Surprise Here</div>
-      <p>Your favorite muscle group was...</p>
+      <p style="color: #ffffff;">Your favorite muscle group was</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
           <span class="tap-icon">🎁</span>
-          <span class="tap-label">Tap to reveal!</span>
+          <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
-          <div class="big-stat" style="font-size: 76px;">Pull!</div>
-          <div class="pill">Back & biceps all day</div>
+          <div class="big-stat" style="font-size: 72px;">Pull</div>
         </div>
       </div>
     </div>
 
-    <!-- Slide 7 (Tap to Reveal) -->
+    <!-- Slide 7 (Tap to Reveal -> Thighs) -->
     <div class="slide" data-theme="theme-yellow" data-emoji="🦵">
       <div class="eyebrow">The Data Doesn't Lie</div>
-      <div class="comic-card">
+      <div class="clean-card">
         <p style="margin-bottom: 0;">We pulled your metrics from the gym. Despite your love for pull day, your largest muscle group is...</p>
       </div>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
           <span class="tap-icon">🔥</span>
-          <span class="tap-label">Tap to reveal!</span>
+          <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
-          <div class="big-stat" style="font-size: 66px;">Thighs!</div>
-          <div class="pill">Never skipped leg day</div>
+          <div class="big-stat" style="font-size: 64px;">Thighs</div>
         </div>
       </div>
     </div>
@@ -555,7 +511,7 @@
     <!-- Slide 8 -->
     <div class="slide" data-theme="theme-lime" data-emoji="🏃">
       <div class="eyebrow">Wait a Second...</div>
-      <div class="comic-card">
+      <div class="clean-card">
         <h2 style="margin-bottom: 0;">Although a gym bro at heart, your cardio game was strong...</h2>
       </div>
     </div>
@@ -569,13 +525,12 @@
           <div class="label">Miles Run</div>
         </div>
         <div class="stat-box">
-          <!-- Replace 0 below with the faint count! -->
-          <div class="num" style="color: #ff5757;">0</div>
+          <div class="num">0</div>
           <div class="label">Faints</div>
         </div>
       </div>
-      <div class="comic-card">
-        <p style="margin-bottom: 0;">Massive comeback from last year! 🙌</p>
+      <div class="clean-card">
+        <p style="margin-bottom: 0;">Massive comeback from last year.</p>
       </div>
     </div>
 
@@ -588,50 +543,48 @@
           <div class="label">Countries</div>
         </div>
         <div class="stat-box">
-          <div class="num" style="color: #ff6b6b;">11</div>
+          <div class="num">11</div>
           <div class="label">Trips</div>
         </div>
       </div>
       <div class="card-list">
-        <div class="list-item"><div class="list-left"><span class="rank">1</span><span class="item-title">🇩🇴 Dominican Republic</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">2</span><span class="item-title">🇵🇹 Portugal</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">3</span><span class="item-title">🇫🇷 France</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">4</span><span class="item-title">🌆 Chicago</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">5</span><span class="item-title">🗽 NYC</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">1</span><span class="item-title">Dominican Republic</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">2</span><span class="item-title">Portugal</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">3</span><span class="item-title">France</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">4</span><span class="item-title">Chicago</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">5</span><span class="item-title">NYC</span></div></div>
       </div>
     </div>
 
-    <!-- Slide 11 (Tap to Reveal) -->
+    <!-- Slide 11 (Tap to Reveal -> New York City) -->
     <div class="slide" data-theme="theme-yellow" data-emoji="🗽">
       <div class="eyebrow">Home Away From Home</div>
       <p>Your top city was no shock...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
           <span class="tap-icon">✈️</span>
-          <span class="tap-label">Tap to reveal city!</span>
+          <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
-          <div class="big-stat" style="font-size: 54px;">New York<br>City!</div>
-          <div class="pill">🍎 Concrete jungle</div>
+          <div class="big-stat" style="font-size: 52px;">New York<br>City</div>
         </div>
       </div>
     </div>
 
-    <!-- Slide 12 (Tap to Reveal) -->
+    <!-- Slide 12 (Tap to Reveal -> Chipotle) -->
     <div class="slide" data-theme="theme-coral" data-emoji="🌯">
       <div class="eyebrow">Your Top Eat</div>
-      <p>One spot carried your entire year...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
           <span class="tap-icon">🥡</span>
-          <span class="tap-label">Tap to reveal #1 eat!</span>
+          <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
-          <div class="big-stat" style="font-size: 56px;">Chipotle!</div>
-          <div class="comic-card">
+          <div class="big-stat" style="font-size: 54px;">Chipotle</div>
+          <div class="clean-card">
             <p style="margin-bottom: 0;">Most played, on repeat.<br><strong>20+ visits</strong></p>
           </div>
-          <div class="pill">🥑 Top 0.01% of Chipotle Bowl consumers</div>
+          <div class="pill">Top 0.01% of Chipotle Bowl consumers</div>
         </div>
       </div>
     </div>
@@ -639,7 +592,7 @@
     <!-- Slide 13 -->
     <div class="slide" data-theme="theme-lime" data-emoji="🍽️">
       <div class="eyebrow">Top 5 Beli Tracks</div>
-      <p style="font-size: 14px; margin-bottom: 8px;">Highest rated spots of the year</p>
+      <p style="font-size: 14px; margin-bottom: 8px;">Highest rated</p>
       <div class="card-list">
         <div class="list-item">
           <div class="list-left"><span class="rank">1</span><div><div class="item-title">Winner</div><div class="item-sub">NYC</div></div></div>
@@ -664,22 +617,21 @@
       </div>
     </div>
 
-    <!-- Slide 14 (Tap to Reveal) -->
+    <!-- Slide 14 (Tap to Reveal -> Nelly) -->
     <div class="slide" data-theme="theme-lilac" data-emoji="🐶">
       <div class="eyebrow">Your Top Collab of 2026</div>
-      <p>You couldn't have done this year without...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
           <span class="tap-icon">🐾</span>
-          <span class="tap-label">Tap to reveal collab!</span>
+          <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
-          <div class="big-stat" style="font-size: 62px;">Nelly!</div>
-          <div class="comic-card">
-            <p style="margin-bottom: 0;">You both pair bonded through adventures and Bills games. 🏈</p>
+          <div class="big-stat" style="font-size: 58px;">Nelly</div>
+          <div class="clean-card">
+            <p style="margin-bottom: 0;">You both pair bonded through adventures and Bills games.</p>
           </div>
           <div class="song-card">
-            <div class="item-sub" style="text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: #111;">🎵 The song that defines your relationship</div>
+            <div class="item-sub" style="text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">The song that defines your relationship</div>
             <div class="item-title">"Not my human, but next favorite good"</div>
           </div>
         </div>
@@ -688,13 +640,13 @@
 
     <!-- Slide 15 -->
     <div class="slide" data-theme="theme-yellow" data-emoji="🥳" data-confetti="true">
-      <div class="eyebrow">Here's to 26!</div>
-      <div class="sticker-emoji">🎂🎉🎈</div>
+      <div class="eyebrow">Here's to 26</div>
+      <div class="hero-emoji">🎂🎉</div>
       <h1>Happy Birthday<br>Ravi!!</h1>
-      <div class="comic-card">
-        <p style="font-size: 20px; font-weight: 800; margin-bottom: 0;">Love Rena and Nelly ❤️</p>
+      <div class="clean-card">
+        <p style="font-size: 20px; font-weight: 800; margin-bottom: 0;">Love Rena and Nelly</p>
       </div>
-      <div class="pill replay-btn" style="margin-top: 16px;" onclick="goToSlide(0)">↻ Replay Wrapped</div>
+      <div class="pill replay-btn" style="margin-top: 16px;" onclick="goToSlide(event, 0)">↻ Replay Wrapped</div>
     </div>
 
   </div>
@@ -707,10 +659,9 @@
   const slides = document.querySelectorAll('.slide');
   const progressContainer = document.getElementById('progress-bars');
   const slideCounter = document.getElementById('slide-counter');
-  const doodleIcon = document.getElementById('doodle-icon');
+  const cornerEmoji = document.getElementById('corner-emoji');
   let currentSlide = 0;
 
-  // Build progress segments
   slides.forEach((_, idx) => {
     const seg = document.createElement('div');
     seg.className = 'progress-segment' + (idx === 0 ? ' active' : '');
@@ -732,7 +683,7 @@
 
     const activeSlide = slides[currentSlide];
     app.className = activeSlide.getAttribute('data-theme') || 'theme-blue';
-    doodleIcon.textContent = activeSlide.getAttribute('data-emoji') || '✨';
+    cornerEmoji.textContent = activeSlide.getAttribute('data-emoji') || '✨';
     slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
 
     if (activeSlide.getAttribute('data-confetti') === 'true') {
@@ -759,35 +710,34 @@
     }
   }
 
-  function goToSlide(index) {
+  function goToSlide(event, index) {
+    if (event) event.stopPropagation();
     document.querySelectorAll('.reveal-wrapper').forEach(el => el.classList.remove('revealed'));
     currentSlide = index;
     updateUI();
   }
 
-  // Keyboard arrow navigation for desktop
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
     if (e.key === 'ArrowLeft') prevSlide();
   });
 
-  // Simple Cartoon Confetti Burst for Final Slide
   function launchConfetti() {
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = app.offsetWidth;
     canvas.height = app.offsetHeight;
 
-    const colors = ['#ff5757', '#38b6ff', '#ffde59', '#9be564', '#b892ff', '#ffffff'];
-    const pieces = Array.from({ length: 75 }, () => ({
+    const colors = ['#ffffff', '#fde047', '#fb7185', '#5eead4', '#c4b5fd', '#bef264'];
+    const pieces = Array.from({ length: 65 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * -canvas.height,
-      w: Math.random() * 10 + 7,
-      h: Math.random() * 6 + 5,
+      w: Math.random() * 9 + 6,
+      h: Math.random() * 5 + 4,
       color: colors[Math.floor(Math.random() * colors.length)],
-      speed: Math.random() * 3 + 2.5,
+      speed: Math.random() * 2.5 + 2,
       angle: Math.random() * 360,
-      spin: (Math.random() - 0.5) * 8
+      spin: (Math.random() - 0.5) * 6
     }));
 
     let frame = 0;
@@ -800,14 +750,11 @@
         ctx.translate(p.x, p.y);
         ctx.rotate((p.angle * Math.PI) / 180);
         ctx.fillStyle = p.color;
-        ctx.strokeStyle = '#111111';
-        ctx.lineWidth = 1.5;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       });
       frame++;
-      if (frame < 190 && currentSlide === slides.length - 1) {
+      if (frame < 170 && currentSlide === slides.length - 1) {
         requestAnimationFrame(draw);
       } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
