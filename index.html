@@ -83,4 +83,739 @@
     }
 
     @keyframes wiggle {
-      0
+      0% { transform: rotate(-6deg) translateY(0px); }
+      100% { transform: rotate(8deg) translateY(-10px); }
+    }
+
+    /* Story Progress Bars */
+    .progress-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 5px;
+      padding: 14px 14px 8px;
+    }
+    .progress-segment {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px solid #111111;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #111111;
+      transition: width 0.25s ease;
+    }
+    .progress-segment.completed .progress-fill { width: 100%; }
+    .progress-segment.active .progress-fill { width: 100%; background: #ff5757; }
+
+    /* Header Controls */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .top-badge {
+      background: #ffffff;
+      border: 2px solid #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* Slides */
+    .slides-wrapper {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px 56px;
+      pointer-events: none;
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      animation: bounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes bounceIn {
+      from { opacity: 0; transform: scale(0.88) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Cartoon Sticker Eyebrow */
+    .eyebrow {
+      display: inline-block;
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111111;
+      border: 2.5px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      transform: rotate(-1.5deg);
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #111111;
+      text-shadow: 4px 4px 0px #111111;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #111111;
+      margin-bottom: 14px;
+    }
+
+    .big-stat {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #ffde59;
+      -webkit-text-stroke: 2px #111111;
+      text-shadow: 4px 4px 0px #111111;
+      margin: 6px 0 14px;
+    }
+
+    /* Adjust big-stat fill on yellow background so it pops */
+    .theme-yellow .big-stat {
+      color: #ff5757;
+    }
+
+    p {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111111;
+      margin-bottom: 14px;
+    }
+
+    /* White Comic Speech/Content Card */
+    .comic-card {
+      background: #ffffff;
+      border: 3px solid #111111;
+      box-shadow: 6px 6px 0px #111111;
+      border-radius: 22px;
+      padding: 20px;
+      margin: 6px 0 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: #ffde59;
+      border: 2.5px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      color: #111111;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Tap-to-Reveal Mystery Boxes */
+    .reveal-wrapper {
+      pointer-events: auto;
+      position: relative;
+      z-index: 30;
+    }
+    .reveal-box {
+      background: #ffde59;
+      border: 3px solid #111111;
+      box-shadow: 6px 6px 0px #111111;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      margin: 10px 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: bounceCard 1.8s infinite;
+    }
+    .theme-yellow .reveal-box { background: #ffffff; }
+    .reveal-box:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #111111; }
+    .reveal-box:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0px #111111; }
+    .reveal-box .tap-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .reveal-box .tap-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    @keyframes bounceCard {
+      0%, 100% { transform: scale(1) rotate(-0.5deg); }
+      50% { transform: scale(1.03) rotate(0.5deg); }
+    }
+
+    .reveal-content {
+      display: none;
+      pointer-events: none;
+      animation: popReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .reveal-wrapper.revealed { pointer-events: none; }
+    .reveal-wrapper.revealed .reveal-box { display: none; }
+    .reveal-wrapper.revealed .reveal-content { display: block; }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.65) rotate(-4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* Lists & Cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 2.5px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      padding: 10px 14px;
+      border-radius: 16px;
+    }
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rank {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+      background: #ffde59;
+      border: 2px solid #111111;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .item-title { font-weight: 800; font-size: 15px; color: #111111; }
+    .item-sub { font-size: 12px; font-weight: 700; color: #555555; }
+    .score {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #111111;
+      background: #9be564;
+      border: 2px solid #111111;
+      padding: 3px 10px;
+      border-radius: 10px;
+    }
+
+    .split-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 16px;
+    }
+    .stat-box {
+      background: #ffffff;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #38b6ff;
+      -webkit-text-stroke: 1.5px #111111;
+    }
+    .stat-box .label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #111111;
+      margin-top: 4px;
+    }
+
+    .song-card {
+      background: #ffde59;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .sticker-emoji {
+      font-size: 46px;
+      margin-bottom: 8px;
+      display: inline-block;
+      filter: drop-shadow(3px 3px 0px #111111);
+    }
+
+    /* Full-Screen Instagram Story Tap Zones */
+    .tap-zone {
+      position: absolute;
+      top: 50px;
+      bottom: 0;
+      z-index: 20;
+      cursor: pointer;
+    }
+    .tap-prev { left: 0; width: 32%; }
+    .tap-next { right: 0; width: 68%; }
+
+    .replay-btn {
+      pointer-events: auto;
+      position: relative;
+      z-index: 30;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .replay-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .footer-hint {
+      position: absolute;
+      bottom: 16px;
+      width: 100%;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(17, 17, 17, 0.65);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Confetti Layer */
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="theme-blue">
+  <!-- Cartoon Background Shapes -->
+  <div class="doodle doodle-star" id="doodle-icon">✨</div>
+  <div class="doodle doodle-circle"></div>
+  <div class="doodle doodle-blob"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Progress Bars -->
+  <div class="progress-container" id="progress-bars"></div>
+
+  <div class="top-bar">
+    <span class="top-badge">🎉 RAVI WRAPPED // 26</span>
+    <span class="top-badge" id="slide-counter">1 / 15</span>
+  </div>
+
+  <!-- Instagram Story Tap Areas -->
+  <div class="tap-zone tap-prev" onclick="prevSlide()"></div>
+  <div class="tap-zone tap-next" onclick="nextSlide()"></div>
+
+  <div class="slides-wrapper">
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-theme="theme-blue" data-emoji="🎂">
+      <div class="eyebrow">2026 Edition</div>
+      <h1>Ravi's<br>26th Year<br>Wrapped!</h1>
+      <div class="comic-card">
+        <p style="margin-bottom: 0;">Ready to see everything you crushed this year?</p>
+      </div>
+      <div class="pill">Tap right to start 👉</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="⚡">
+      <div class="eyebrow">The Recap</div>
+      <div class="comic-card">
+        <h2>365 days of hospital shifts, push days, international flights, and elite eats.</h2>
+        <p style="margin-bottom: 0;">Let's check the stats.</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-theme="theme-mint" data-emoji="🩺">
+      <div class="eyebrow">Future MD</div>
+      <p>You were married to the game for</p>
+      <div class="big-stat">205,000+</div>
+      <h2>minutes!</h2>
+      <div class="comic-card">
+        <p style="margin-bottom: 0;">Not a day missed of studying, 665+ hours in the hospital since August, and an Anki over-achiever.</p>
+      </div>
+      <div class="pill">🏆 Top 0.1% of future doctors</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-theme="theme-coral" data-emoji="🏋️">
+      <div class="eyebrow">Iron Therapy</div>
+      <p>You spent</p>
+      <div class="big-stat">12,000+</div>
+      <h2>minutes in the gym!</h2>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-theme="theme-lilac" data-emoji="👀">
+      <div class="eyebrow">Gym Habits</div>
+      <div class="comic-card">
+        <h2 style="margin-bottom: 0;">And there was one muscle group you kept enjoying again, and again, and again...</h2>
+      </div>
+    </div>
+
+    <!-- Slide 6 (Tap to Reveal) -->
+    <div class="slide" data-theme="theme-blue" data-emoji="💪">
+      <div class="eyebrow">No Surprise Here</div>
+      <p>Your favorite muscle group was...</p>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">🎁</span>
+          <span class="tap-label">Tap to reveal!</span>
+        </div>
+        <div class="reveal-content">
+          <div class="big-stat" style="font-size: 76px;">Pull!</div>
+          <div class="pill">Back & biceps all day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 (Tap to Reveal) -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="🦵">
+      <div class="eyebrow">The Data Doesn't Lie</div>
+      <div class="comic-card">
+        <p style="margin-bottom: 0;">We pulled your metrics from the gym. Despite your love for pull day, your largest muscle group is...</p>
+      </div>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">🔥</span>
+          <span class="tap-label">Tap to reveal!</span>
+        </div>
+        <div class="reveal-content">
+          <div class="big-stat" style="font-size: 66px;">Thighs!</div>
+          <div class="pill">Never skipped leg day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-theme="theme-lime" data-emoji="🏃">
+      <div class="eyebrow">Wait a Second...</div>
+      <div class="comic-card">
+        <h2 style="margin-bottom: 0;">Although a gym bro at heart, your cardio game was strong...</h2>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-theme="theme-mint" data-emoji="🏅">
+      <div class="eyebrow">Cardio Check</div>
+      <div class="split-stats">
+        <div class="stat-box">
+          <div class="num">108</div>
+          <div class="label">Miles Run</div>
+        </div>
+        <div class="stat-box">
+          <!-- Replace 0 below with the faint count! -->
+          <div class="num" style="color: #ff5757;">0</div>
+          <div class="label">Faints</div>
+        </div>
+      </div>
+      <div class="comic-card">
+        <p style="margin-bottom: 0;">Massive comeback from last year! 🙌</p>
+      </div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide" data-theme="theme-blue" data-emoji="🌎">
+      <div class="eyebrow">World Tour</div>
+      <div class="split-stats">
+        <div class="stat-box">
+          <div class="num">4</div>
+          <div class="label">Countries</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color: #ff6b6b;">11</div>
+          <div class="label">Trips</div>
+        </div>
+      </div>
+      <div class="card-list">
+        <div class="list-item"><div class="list-left"><span class="rank">1</span><span class="item-title">🇩🇴 Dominican Republic</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">2</span><span class="item-title">🇵🇹 Portugal</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">3</span><span class="item-title">🇫🇷 France</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">4</span><span class="item-title">🌆 Chicago</span></div></div>
+        <div class="list-item"><div class="list-left"><span class="rank">5</span><span class="item-title">🗽 NYC</span></div></div>
+      </div>
+    </div>
+
+    <!-- Slide 11 (Tap to Reveal) -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="🗽">
+      <div class="eyebrow">Home Away From Home</div>
+      <p>Your top city was no shock...</p>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">✈️</span>
+          <span class="tap-label">Tap to reveal city!</span>
+        </div>
+        <div class="reveal-content">
+          <div class="big-stat" style="font-size: 54px;">New York<br>City!</div>
+          <div class="pill">🍎 Concrete jungle</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 12 (Tap to Reveal) -->
+    <div class="slide" data-theme="theme-coral" data-emoji="🌯">
+      <div class="eyebrow">Your Top Eat</div>
+      <p>One spot carried your entire year...</p>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">🥡</span>
+          <span class="tap-label">Tap to reveal #1 eat!</span>
+        </div>
+        <div class="reveal-content">
+          <div class="big-stat" style="font-size: 56px;">Chipotle!</div>
+          <div class="comic-card">
+            <p style="margin-bottom: 0;">Most played, on repeat.<br><strong>20+ visits</strong></p>
+          </div>
+          <div class="pill">🥑 Top 0.01% of Chipotle Bowl consumers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide" data-theme="theme-lime" data-emoji="🍽️">
+      <div class="eyebrow">Top 5 Beli Tracks</div>
+      <p style="font-size: 14px; margin-bottom: 8px;">Highest rated spots of the year</p>
+      <div class="card-list">
+        <div class="list-item">
+          <div class="list-left"><span class="rank">1</span><div><div class="item-title">Winner</div><div class="item-sub">NYC</div></div></div>
+          <span class="score">9.0</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left"><span class="rank">2</span><div><div class="item-title">Prado</div><div class="item-sub">Portugal</div></div></div>
+          <span class="score">9.0</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left"><span class="rank">3</span><div><div class="item-title">Oxomoco</div><div class="item-sub">NYC</div></div></div>
+          <span class="score">8.9</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left"><span class="rank">4</span><div><div class="item-title">Trivoli Tavern</div><div class="item-sub">Chicago</div></div></div>
+          <span class="score">8.3</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left"><span class="rank">5</span><div><div class="item-title">Nick & Sons</div><div class="item-sub">NYC</div></div></div>
+          <span class="score">8.1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 14 (Tap to Reveal) -->
+    <div class="slide" data-theme="theme-lilac" data-emoji="🐶">
+      <div class="eyebrow">Your Top Collab of 2026</div>
+      <p>You couldn't have done this year without...</p>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">🐾</span>
+          <span class="tap-label">Tap to reveal collab!</span>
+        </div>
+        <div class="reveal-content">
+          <div class="big-stat" style="font-size: 62px;">Nelly!</div>
+          <div class="comic-card">
+            <p style="margin-bottom: 0;">You both pair bonded through adventures and Bills games. 🏈</p>
+          </div>
+          <div class="song-card">
+            <div class="item-sub" style="text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: #111;">🎵 The song that defines your relationship</div>
+            <div class="item-title">"Not my human, but next favorite good"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 15 -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="🥳" data-confetti="true">
+      <div class="eyebrow">Here's to 26!</div>
+      <div class="sticker-emoji">🎂🎉🎈</div>
+      <h1>Happy Birthday<br>Ravi!!</h1>
+      <div class="comic-card">
+        <p style="font-size: 20px; font-weight: 800; margin-bottom: 0;">Love Rena and Nelly ❤️</p>
+      </div>
+      <div class="pill replay-btn" style="margin-top: 16px;" onclick="goToSlide(0)">↻ Replay Wrapped</div>
+    </div>
+
+  </div>
+
+  <div class="footer-hint">Tap left or right to navigate</div>
+</div>
+
+<script>
+  const app = document.getElementById('app');
+  const slides = document.querySelectorAll('.slide');
+  const progressContainer = document.getElementById('progress-bars');
+  const slideCounter = document.getElementById('slide-counter');
+  const doodleIcon = document.getElementById('doodle-icon');
+  let currentSlide = 0;
+
+  // Build progress segments
+  slides.forEach((_, idx) => {
+    const seg = document.createElement('div');
+    seg.className = 'progress-segment' + (idx === 0 ? ' active' : '');
+    seg.innerHTML = '<div class="progress-fill"></div>';
+    progressContainer.appendChild(seg);
+  });
+
+  const segments = document.querySelectorAll('.progress-segment');
+
+  function updateUI() {
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === currentSlide);
+    });
+    segments.forEach((seg, i) => {
+      seg.classList.remove('active', 'completed');
+      if (i < currentSlide) seg.classList.add('completed');
+      if (i === currentSlide) seg.classList.add('active');
+    });
+
+    const activeSlide = slides[currentSlide];
+    app.className = activeSlide.getAttribute('data-theme') || 'theme-blue';
+    doodleIcon.textContent = activeSlide.getAttribute('data-emoji') || '✨';
+    slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+    if (activeSlide.getAttribute('data-confetti') === 'true') {
+      launchConfetti();
+    }
+  }
+
+  function revealCard(event, wrapper) {
+    event.stopPropagation();
+    wrapper.classList.add('revealed');
+  }
+
+  function nextSlide() {
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      updateUI();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateUI();
+    }
+  }
+
+  function goToSlide(index) {
+    document.querySelectorAll('.reveal-wrapper').forEach(el => el.classList.remove('revealed'));
+    currentSlide = index;
+    updateUI();
+  }
+
+  // Keyboard arrow navigation for desktop
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  // Simple Cartoon Confetti Burst for Final Slide
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = app.offsetWidth;
+    canvas.height = app.offsetHeight;
+
+    const colors = ['#ff5757', '#38b6ff', '#ffde59', '#9be564', '#b892ff', '#ffffff'];
+    const pieces = Array.from({ length: 75 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: Math.random() * 10 + 7,
+      h: Math.random() * 6 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: Math.random() * 3 + 2.5,
+      angle: Math.random() * 360,
+      spin: (Math.random() - 0.5) * 8
+    }));
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        p.angle += p.spin;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 190 && currentSlide === slides.length - 1) {
+        requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    draw();
+  }
+</script>
+
+</body>
+</html>
