@@ -75,7 +75,6 @@
       z-index: 2;
       pointer-events: none;
       opacity: 0.92;
-      transition: transform 0.3s ease;
     }
 
     .progress-container {
@@ -124,13 +123,12 @@
 
     .slides-wrapper {
       position: relative;
-      z-index: 5;
+      z-index: 25;
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px 24px 54px;
-      pointer-events: none;
     }
 
     .slide {
@@ -223,16 +221,15 @@
     }
 
     .reveal-wrapper {
-      pointer-events: auto;
       position: relative;
       z-index: 30;
     }
     .reveal-box {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 2px dashed rgba(17, 24, 39, 0.25);
       border-radius: 22px;
-      padding: 28px 20px;
+      padding: 26px 20px;
       text-align: center;
       cursor: pointer;
       margin: 10px 0;
@@ -261,10 +258,8 @@
 
     .reveal-content {
       display: none;
-      pointer-events: none;
       animation: softPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .reveal-wrapper.revealed { pointer-events: none; }
     .reveal-wrapper.revealed .reveal-box { display: none; }
     .reveal-wrapper.revealed .reveal-content { display: block; }
 
@@ -362,20 +357,9 @@
       display: inline-block;
     }
 
-    .tap-zone {
-      position: absolute;
-      top: 50px;
-      bottom: 0;
-      z-index: 20;
-      cursor: pointer;
-    }
-    .tap-prev { left: 0; width: 32%; }
-    .tap-next { right: 0; width: 68%; }
-
     .replay-btn {
-      pointer-events: auto;
       position: relative;
-      z-index: 30;
+      z-index: 40;
       cursor: pointer;
       background: #ffffff;
       transition: transform 0.15s ease;
@@ -411,7 +395,7 @@
 </head>
 <body>
 
-<div id="app" class="theme-blue">
+<div id="app" class="theme-blue" onclick="handleStoryTap(event)">
   <div class="glow-orb glow-orb-1"></div>
   <div class="glow-orb glow-orb-2"></div>
   <div class="corner-emoji" id="corner-emoji">✨</div>
@@ -423,9 +407,6 @@
     <span class="top-pill">🎉 Ravi Wrapped // 26</span>
     <span class="top-pill" id="slide-counter">1 / 15</span>
   </div>
-
-  <div class="tap-zone tap-prev" onclick="prevSlide()"></div>
-  <div class="tap-zone tap-next" onclick="nextSlide()"></div>
 
   <div class="slides-wrapper">
 
@@ -534,7 +515,7 @@
       </div>
     </div>
 
-    <!-- Slide 10 -->
+    <!-- Slide 10 (Tap to Reveal -> World Tour) -->
     <div class="slide" data-theme="theme-blue" data-emoji="🌎">
       <div class="eyebrow">World Tour</div>
       <div class="split-stats">
@@ -547,12 +528,20 @@
           <div class="label">Trips</div>
         </div>
       </div>
-      <div class="card-list">
-        <div class="list-item"><div class="list-left"><span class="rank">1</span><span class="item-title">Dominican Republic</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">2</span><span class="item-title">Portugal</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">3</span><span class="item-title">France</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">4</span><span class="item-title">Chicago</span></div></div>
-        <div class="list-item"><div class="list-left"><span class="rank">5</span><span class="item-title">NYC</span></div></div>
+      <div class="reveal-wrapper" onclick="revealCard(event, this)">
+        <div class="reveal-box">
+          <span class="tap-icon">✈️</span>
+          <span class="tap-label">Tap to reveal trips</span>
+        </div>
+        <div class="reveal-content">
+          <div class="card-list">
+            <div class="list-item"><div class="list-left"><span class="rank">1</span><span class="item-title">Dominican Republic</span></div></div>
+            <div class="list-item"><div class="list-left"><span class="rank">2</span><span class="item-title">Portugal</span></div></div>
+            <div class="list-item"><div class="list-left"><span class="rank">3</span><span class="item-title">France</span></div></div>
+            <div class="list-item"><div class="list-left"><span class="rank">4</span><span class="item-title">Chicago</span></div></div>
+            <div class="list-item"><div class="list-left"><span class="rank">5</span><span class="item-title">NYC</span></div></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -562,7 +551,7 @@
       <p>Your top city was no shock...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
-          <span class="tap-icon">✈️</span>
+          <span class="tap-icon">🏙️</span>
           <span class="tap-label">Tap to reveal</span>
         </div>
         <div class="reveal-content">
@@ -646,7 +635,7 @@
       <div class="clean-card">
         <p style="font-size: 20px; font-weight: 800; margin-bottom: 0;">Love Rena and Nelly</p>
       </div>
-      <div class="pill replay-btn" style="margin-top: 16px;" onclick="goToSlide(event, 0)">↻ Replay Wrapped</div>
+      <button type="button" class="pill replay-btn" style="margin-top: 16px;" onclick="restartWrapped(event)">↻ Replay Wrapped</button>
     </div>
 
   </div>
@@ -696,6 +685,29 @@
     wrapper.classList.add('revealed');
   }
 
+  function restartWrapped(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    document.querySelectorAll('.reveal-wrapper').forEach(el => el.classList.remove('revealed'));
+    currentSlide = 0;
+    updateUI();
+  }
+
+  function handleStoryTap(event) {
+    if (event.target.closest('.reveal-wrapper') || event.target.closest('.replay-btn')) {
+      return;
+    }
+    const rect = app.getBoundingClientRect();
+    const clickX = event.clientX - rect.left;
+    if (clickX < rect.width * 0.32) {
+      prevSlide();
+    } else {
+      nextSlide();
+    }
+  }
+
   function nextSlide() {
     if (currentSlide < slides.length - 1) {
       currentSlide++;
@@ -708,13 +720,6 @@
       currentSlide--;
       updateUI();
     }
-  }
-
-  function goToSlide(event, index) {
-    if (event) event.stopPropagation();
-    document.querySelectorAll('.reveal-wrapper').forEach(el => el.classList.remove('revealed'));
-    currentSlide = index;
-    updateUI();
   }
 
   document.addEventListener('keydown', (e) => {
