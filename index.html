@@ -395,7 +395,7 @@
 </head>
 <body>
 
-<div id="app" class="theme-blue" onclick="handleStoryTap(event)">
+<div id="app" class="theme-blue">
   <div class="glow-orb glow-orb-1"></div>
   <div class="glow-orb glow-orb-2"></div>
   <div class="corner-emoji" id="corner-emoji">✨</div>
@@ -650,6 +650,7 @@
   const slideCounter = document.getElementById('slide-counter');
   const cornerEmoji = document.getElementById('corner-emoji');
   let currentSlide = 0;
+  let ignoreNextSlideTap = false;
 
   slides.forEach((_, idx) => {
     const seg = document.createElement('div');
@@ -681,8 +682,15 @@
   }
 
   function revealCard(event, wrapper) {
-    event.stopPropagation();
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    ignoreNextSlideTap = true;
     wrapper.classList.add('revealed');
+    setTimeout(() => {
+      ignoreNextSlideTap = false;
+    }, 60);
   }
 
   function restartWrapped(event) {
@@ -690,12 +698,19 @@
       event.preventDefault();
       event.stopPropagation();
     }
+    ignoreNextSlideTap = true;
     document.querySelectorAll('.reveal-wrapper').forEach(el => el.classList.remove('revealed'));
     currentSlide = 0;
     updateUI();
+    setTimeout(() => {
+      ignoreNextSlideTap = false;
+    }, 60);
   }
 
-  function handleStoryTap(event) {
+  app.addEventListener('click', (event) => {
+    if (ignoreNextSlideTap) {
+      return;
+    }
     if (event.target.closest('.reveal-wrapper') || event.target.closest('.replay-btn')) {
       return;
     }
@@ -706,7 +721,7 @@
     } else {
       nextSlide();
     }
-  }
+  });
 
   function nextSlide() {
     if (currentSlide < slides.length - 1) {
