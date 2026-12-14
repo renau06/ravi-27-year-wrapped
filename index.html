@@ -106,19 +106,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 4px 16px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: #111827;
     }
     .top-pill {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .audio-btn {
+      position: relative;
+      z-index: 40;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #111827;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .slides-wrapper {
@@ -342,13 +359,28 @@
       margin-top: 5px;
     }
 
-    .song-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
+    .nelly-photo-link {
+      display: block;
+      position: relative;
+      z-index: 40;
       border-radius: 18px;
-      padding: 14px 16px;
+      overflow: hidden;
       margin-top: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      text-decoration: none;
+      color: #111827;
+      background: rgba(255, 255, 255, 0.95);
+    }
+    .nelly-photo-link img {
+      display: block;
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .nelly-photo-caption {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .hero-emoji {
@@ -405,13 +437,14 @@
 
   <div class="top-bar">
     <span class="top-pill">🎉 Ravi Wrapped // 26</span>
+    <button type="button" class="audio-btn" id="audio-toggle" onclick="toggleAudio(event)">♪ Sound: Off</button>
     <span class="top-pill" id="slide-counter">1 / 15</span>
   </div>
 
   <div class="slides-wrapper">
 
     <!-- Slide 1 -->
-    <div class="slide active" data-theme="theme-blue" data-emoji="🎂">
+    <div class="slide active" data-theme="theme-blue" data-emoji="🎂" data-vibe="default">
       <div class="eyebrow">2026 Edition</div>
       <h1>Ravi's<br>26th Year<br>Wrapped</h1>
       <div class="clean-card">
@@ -421,7 +454,7 @@
     </div>
 
     <!-- Slide 2 -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="⚡">
+    <div class="slide" data-theme="theme-yellow" data-emoji="⚡" data-vibe="default">
       <div class="eyebrow">The Recap</div>
       <div class="clean-card">
         <h2>365 days of hospital shifts, push days, international flights, and elite eats.</h2>
@@ -429,8 +462,8 @@
       </div>
     </div>
 
-    <!-- Slide 3 -->
-    <div class="slide" data-theme="theme-mint" data-emoji="🩺">
+    <!-- Slide 3 (Study -> Jazz) -->
+    <div class="slide" data-theme="theme-mint" data-emoji="🩺" data-vibe="jazz">
       <div class="eyebrow">Future MD</div>
       <p style="color: #ffffff;">You were married to the game for</p>
       <div class="big-stat">205,000+</div>
@@ -438,27 +471,28 @@
       <div class="clean-card">
         <p style="margin-bottom: 0;">Not a day missed of studying, 665+ hours in the hospital since August, and an Anki over-achiever.</p>
       </div>
-      <div class="pill">🏆 Top 0.1% of future doctors</div>
+      <div class="pill">🎷 Smooth Jazz Study Vibe</div>
     </div>
 
-    <!-- Slide 4 -->
-    <div class="slide" data-theme="theme-coral" data-emoji="🏋️">
+    <!-- Slide 4 (Gym -> Hot One / High-Energy) -->
+    <div class="slide" data-theme="theme-coral" data-emoji="🏋️" data-vibe="gym">
       <div class="eyebrow">Iron Therapy</div>
       <p style="color: #ffffff;">You spent</p>
       <div class="big-stat">12,000+</div>
       <h2>minutes in the gym</h2>
+      <div class="pill">🔥 Hot One Gym Energy</div>
     </div>
 
-    <!-- Slide 5 -->
-    <div class="slide" data-theme="theme-lilac" data-emoji="👀">
+    <!-- Slide 5 (Gym -> Hot One / High-Energy) -->
+    <div class="slide" data-theme="theme-lilac" data-emoji="👀" data-vibe="gym">
       <div class="eyebrow">Gym Habits</div>
       <div class="clean-card">
         <h2 style="margin-bottom: 0;">And there was one muscle group you kept enjoying again, and again, and again...</h2>
       </div>
     </div>
 
-    <!-- Slide 6 (Tap to Reveal -> Pull) -->
-    <div class="slide" data-theme="theme-blue" data-emoji="💪">
+    <!-- Slide 6 (Gym -> Hot One / High-Energy) -->
+    <div class="slide" data-theme="theme-blue" data-emoji="💪" data-vibe="gym">
       <div class="eyebrow">No Surprise Here</div>
       <p style="color: #ffffff;">Your favorite muscle group was</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
@@ -472,8 +506,8 @@
       </div>
     </div>
 
-    <!-- Slide 7 (Tap to Reveal -> Thighs) -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="🦵">
+    <!-- Slide 7 (Gym -> Hot One / High-Energy) -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="🦵" data-vibe="gym">
       <div class="eyebrow">The Data Doesn't Lie</div>
       <div class="clean-card">
         <p style="margin-bottom: 0;">We pulled your metrics from the gym. Despite your love for pull day, your largest muscle group is...</p>
@@ -489,16 +523,17 @@
       </div>
     </div>
 
-    <!-- Slide 8 -->
-    <div class="slide" data-theme="theme-lime" data-emoji="🏃">
+    <!-- Slide 8 (Running -> Chaiyya Chaiyya / Driving Bollywood) -->
+    <div class="slide" data-theme="theme-lime" data-emoji="🏃" data-vibe="running">
       <div class="eyebrow">Wait a Second...</div>
       <div class="clean-card">
         <h2 style="margin-bottom: 0;">Although a gym bro at heart, your cardio game was strong...</h2>
       </div>
+      <div class="pill">🎶 Chaiyya Chaiyya Running Beat</div>
     </div>
 
-    <!-- Slide 9 -->
-    <div class="slide" data-theme="theme-mint" data-emoji="🏅">
+    <!-- Slide 9 (Running -> Chaiyya Chaiyya / Driving Bollywood) -->
+    <div class="slide" data-theme="theme-mint" data-emoji="🏅" data-vibe="running">
       <div class="eyebrow">Cardio Check</div>
       <div class="split-stats">
         <div class="stat-box">
@@ -515,8 +550,8 @@
       </div>
     </div>
 
-    <!-- Slide 10 (Tap to Reveal -> World Tour) -->
-    <div class="slide" data-theme="theme-blue" data-emoji="🌎">
+    <!-- Slide 10 -->
+    <div class="slide" data-theme="theme-blue" data-emoji="🌎" data-vibe="default">
       <div class="eyebrow">World Tour</div>
       <div class="split-stats">
         <div class="stat-box">
@@ -545,8 +580,8 @@
       </div>
     </div>
 
-    <!-- Slide 11 (Tap to Reveal -> New York City) -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="🗽">
+    <!-- Slide 11 -->
+    <div class="slide" data-theme="theme-yellow" data-emoji="🗽" data-vibe="default">
       <div class="eyebrow">Home Away From Home</div>
       <p>Your top city was no shock...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
@@ -560,8 +595,8 @@
       </div>
     </div>
 
-    <!-- Slide 12 (Tap to Reveal -> Chipotle) -->
-    <div class="slide" data-theme="theme-coral" data-emoji="🌯">
+    <!-- Slide 12 -->
+    <div class="slide" data-theme="theme-coral" data-emoji="🌯" data-vibe="default">
       <div class="eyebrow">Your Top Eat</div>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
@@ -579,7 +614,7 @@
     </div>
 
     <!-- Slide 13 -->
-    <div class="slide" data-theme="theme-lime" data-emoji="🍽️">
+    <div class="slide" data-theme="theme-lime" data-emoji="🍽️" data-vibe="default">
       <div class="eyebrow">Top 5 Beli Tracks</div>
       <p style="font-size: 14px; margin-bottom: 8px;">Highest rated</p>
       <div class="card-list">
@@ -606,8 +641,8 @@
       </div>
     </div>
 
-    <!-- Slide 14 (Tap to Reveal -> Nelly) -->
-    <div class="slide" data-theme="theme-lilac" data-emoji="🐶">
+    <!-- Slide 14 (Nelly Slide with Direct Photo Link to Video) -->
+    <div class="slide" data-theme="theme-lilac" data-emoji="🐶" data-vibe="default">
       <div class="eyebrow">Your Top Collab of 2026</div>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
@@ -619,16 +654,16 @@
           <div class="clean-card">
             <p style="margin-bottom: 0;">You both pair bonded through adventures and Bills games.</p>
           </div>
-          <div class="song-card">
-            <div class="item-sub" style="text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">The song that defines your relationship</div>
-            <div class="item-title">"Not my human, but next favorite good"</div>
-          </div>
+          <a class="nelly-photo-link" href="https://www.youtube.com/watch?v=3eR0pAPlWX4" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+            <img src="nelly.jpg" alt="Nelly photo linking to video" />
+            <div class="nelly-photo-caption">🐾 Tap Nelly's photo to open the video →</div>
+          </a>
         </div>
       </div>
     </div>
 
     <!-- Slide 15 -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="🥳" data-confetti="true">
+    <div class="slide" data-theme="theme-yellow" data-emoji="🥳" data-vibe="default" data-confetti="true">
       <div class="eyebrow">Here's to 26</div>
       <div class="hero-emoji">🎂🎉</div>
       <h1>Happy Birthday<br>Ravi!!</h1>
@@ -649,8 +684,96 @@
   const progressContainer = document.getElementById('progress-bars');
   const slideCounter = document.getElementById('slide-counter');
   const cornerEmoji = document.getElementById('corner-emoji');
+  const audioToggle = document.getElementById('audio-toggle');
   let currentSlide = 0;
   let ignoreNextSlideTap = false;
+
+  // Section-based Web Audio mood engine
+  let audioCtx = null;
+  let audioEnabled = false;
+  let noteTimer = null;
+  let stepIndex = 0;
+
+  const vibes = {
+    jazz: {
+      tempoMs: 520,
+      type: 'triangle',
+      gain: 0.045,
+      notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25]
+    },
+    gym: {
+      tempoMs: 220,
+      type: 'sawtooth',
+      gain: 0.04,
+      notes: [110.00, 110.00, 146.83, 110.00, 164.81, 146.83, 130.81, 146.83]
+    },
+    running: {
+      tempoMs: 250,
+      type: 'square',
+      gain: 0.035,
+      notes: [220.00, 293.66, 329.63, 440.00, 392.00, 329.63, 293.66, 329.63]
+    },
+    default: {
+      tempoMs: 420,
+      type: 'sine',
+      gain: 0.04,
+      notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63]
+    }
+  };
+
+  function playStepNote() {
+    if (!audioEnabled || !audioCtx) return;
+    const activeVibeName = slides[currentSlide].getAttribute('data-vibe') || 'default';
+    const vibe = vibes[activeVibeName] || vibes.default;
+    const freq = vibe.notes[stepIndex % vibe.notes.length];
+
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    osc.type = vibe.type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+    gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(vibe.gain, audioCtx.currentTime + 0.02);
+    gainNode.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + (vibe.tempoMs / 1000) * 0.85);
+
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    osc.start();
+    osc.stop(audioCtx.currentTime + (vibe.tempoMs / 1000) * 0.9);
+
+    stepIndex++;
+    noteTimer = setTimeout(playStepNote, vibe.tempoMs);
+  }
+
+  function syncVibeLoop() {
+    clearTimeout(noteTimer);
+    stepIndex = 0;
+    if (audioEnabled) {
+      playStepNote();
+    }
+  }
+
+  function toggleAudio(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    ignoreNextSlideTap = true;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx && AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    audioEnabled = !audioEnabled;
+    audioToggle.textContent = audioEnabled ? '♪ Sound: On' : '♪ Sound: Off';
+    syncVibeLoop();
+    setTimeout(() => {
+      ignoreNextSlideTap = false;
+    }, 60);
+  }
 
   slides.forEach((_, idx) => {
     const seg = document.createElement('div');
@@ -675,6 +798,7 @@
     app.className = activeSlide.getAttribute('data-theme') || 'theme-blue';
     cornerEmoji.textContent = activeSlide.getAttribute('data-emoji') || '✨';
     slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+    syncVibeLoop();
 
     if (activeSlide.getAttribute('data-confetti') === 'true') {
       launchConfetti();
@@ -711,7 +835,12 @@
     if (ignoreNextSlideTap) {
       return;
     }
-    if (event.target.closest('.reveal-wrapper') || event.target.closest('.replay-btn')) {
+    if (
+      event.target.closest('.reveal-wrapper') ||
+      event.target.closest('.replay-btn') ||
+      event.target.closest('.audio-btn') ||
+      event.target.closest('.nelly-photo-link')
+    ) {
       return;
     }
     const rect = app.getBoundingClientRect();
