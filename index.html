@@ -945,6 +945,30 @@
     }
     draw();
   }
+  let currentTrackId = '';
+
+function updateSpotifyPlayer(trackId) {
+  const dock = document.getElementById('spotifyDock');
+  const frame = document.getElementById('spotifyFrame');
+
+  if (!trackId) {
+    dock.classList.remove('visible');
+    if (currentTrackId !== '') {
+      frame.src = '';
+      currentTrackId = '';
+    }
+    return;
+  }
+
+  dock.classList.add('visible');
+  // Only swaps the URL when moving to a DIFFERENT song,
+  // so all 4 Gym slides (or Travel/Cardio/Food slides) keep playing seamlessly!
+  if (trackId !== currentTrackId) {
+    currentTrackId = trackId;
+    frame.src = `https://spotify.com{trackId}?utm_source=generator`;
+  }
+}
+
 </script>
 
 </body>
