@@ -443,6 +443,27 @@
   .spotify-dock.visible {
     display: block;
   }
+
+  .spotify-cue {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.95);
+  color: #111827;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  animation: pulseCue 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
   </style>
 </head>
 <body>
@@ -693,6 +714,9 @@
     </div>
     
     <div id="spotifyDock" class="spotify-dock" onclick="event.stopPropagation()">
+      <div style="text-align: center;">
+        <span class="spotify-cue">🎧 Tap ▶ below for the soundtrack</span>
+      </div>
       <iframe
         id="spotifyFrame"
         style="border-radius:12px; display:block;"
