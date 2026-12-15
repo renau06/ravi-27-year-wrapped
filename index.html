@@ -718,96 +718,12 @@
   const progressContainer = document.getElementById('progress-bars');
   const slideCounter = document.getElementById('slide-counter');
   const cornerEmoji = document.getElementById('corner-emoji');
-  const audioToggle = document.getElementById('audio-toggle');
+  const spotifyDock = document.getElementById('spotifyDock');
+  const spotifyFrame = document.getElementById('spotifyFrame');
+
   let currentSlide = 0;
+  let currentTrackId = '';
   let ignoreNextSlideTap = false;
-
-  // Section-based Web Audio mood engine
-  let audioCtx = null;
-  let audioEnabled = false;
-  let noteTimer = null;
-  let stepIndex = 0;
-
-  const vibes = {
-    jazz: {
-      tempoMs: 520,
-      type: 'triangle',
-      gain: 0.045,
-      notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25]
-    },
-    gym: {
-      tempoMs: 220,
-      type: 'sawtooth',
-      gain: 0.04,
-      notes: [110.00, 110.00, 146.83, 110.00, 164.81, 146.83, 130.81, 146.83]
-    },
-    running: {
-      tempoMs: 250,
-      type: 'square',
-      gain: 0.035,
-      notes: [220.00, 293.66, 329.63, 440.00, 392.00, 329.63, 293.66, 329.63]
-    },
-    default: {
-      tempoMs: 420,
-      type: 'sine',
-      gain: 0.04,
-      notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63]
-    }
-  };
-
-  function playStepNote() {
-    if (!audioEnabled || !audioCtx) return;
-    const activeVibeName = slides[currentSlide].getAttribute('data-vibe') || 'default';
-    const vibe = vibes[activeVibeName] || vibes.default;
-    const freq = vibe.notes[stepIndex % vibe.notes.length];
-
-    const osc = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    osc.type = vibe.type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(vibe.gain, audioCtx.currentTime + 0.02);
-    gainNode.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + (vibe.tempoMs / 1000) * 0.85);
-
-    osc.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime + (vibe.tempoMs / 1000) * 0.9);
-
-    stepIndex++;
-    noteTimer = setTimeout(playStepNote, vibe.tempoMs);
-  }
-
-  function syncVibeLoop() {
-    clearTimeout(noteTimer);
-    stepIndex = 0;
-    if (audioEnabled) {
-      playStepNote();
-    }
-  }
-
-  function toggleAudio(event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    ignoreNextSlideTap = true;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx && AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    audioEnabled = !audioEnabled;
-    audioToggle.textContent = audioEnabled ? '♪ Sound: On' : '♪ Sound: Off';
-    syncVibeLoop();
-    setTimeout(() => {
-      ignoreNextSlideTap = false;
-    }, 60);
-  }
 
   slides.forEach((_, idx) => {
     const seg = document.createElement('div');
@@ -817,6 +733,25 @@
   });
 
   const segments = document.querySelectorAll('.progress-segment');
+
+  function updateSpotifyPlayer(trackId) {
+    if (!spotifyDock || !spotifyFrame) return;
+
+    if (!trackId) {
+      spotifyDock.classList.remove('visible');
+      if (currentTrackId !== '') {
+        spotifyFrame.src = '';
+        currentTrackId = '';
+      }
+      return;
+    }
+
+    spotifyDock.classList.add('visible');
+    if (trackId !== currentTrackId) {
+      currentTrackId = trackId;
+      spotifyFrame.src = "https://open." + "https://spotify.com" + trackId + "?utm_source=generator";
+    }
+  }
 
   function updateUI() {
     slides.forEach((s, i) => {
@@ -832,7 +767,8 @@
     app.className = activeSlide.getAttribute('data-theme') || 'theme-blue';
     cornerEmoji.textContent = activeSlide.getAttribute('data-emoji') || '✨';
     slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
-    syncVibeLoop();
+
+    updateSpotifyPlayer(activeSlide.getAttribute('data-track') || '');
 
     if (activeSlide.getAttribute('data-confetti') === 'true') {
       launchConfetti();
@@ -872,8 +808,8 @@
     if (
       event.target.closest('.reveal-wrapper') ||
       event.target.closest('.replay-btn') ||
-      event.target.closest('.audio-btn') ||
-      event.target.closest('.nelly-photo-link')
+      event.target.closest('.nelly-photo-link') ||
+      event.target.closest('.spotify-dock')
     ) {
       return;
     }
@@ -907,6 +843,7 @@
 
   function launchConfetti() {
     const canvas = document.getElementById('confetti-canvas');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     canvas.width = app.offsetWidth;
     canvas.height = app.offsetHeight;
@@ -945,31 +882,8 @@
     }
     draw();
   }
-  let currentTrackId = '';
-
-function updateSpotifyPlayer(trackId) {
-  const dock = document.getElementById('spotifyDock');
-  const frame = document.getElementById('spotifyFrame');
-
-  if (!trackId) {
-    dock.classList.remove('visible');
-    if (currentTrackId !== '') {
-      frame.src = '';
-      currentTrackId = '';
-    }
-    return;
-  }
-
-  dock.classList.add('visible');
-  // Only swaps the URL when moving to a DIFFERENT song,
-  // so all 4 Gym slides (or Travel/Cardio/Food slides) keep playing seamlessly!
-  if (trackId !== currentTrackId) {
-    currentTrackId = trackId;
-    frame.src = "https://spotify.com" + trackId + "?utm_source=generator";
-  }
-}
-
 </script>
+
 
 </body>
 </html>
