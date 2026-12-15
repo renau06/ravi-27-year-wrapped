@@ -514,6 +514,36 @@
 <body>
 
 <div id="app" class="theme-blue">
+      <div id="countdownLock" class="countdown-lock" onclick="event.stopPropagation()">
+      <div class="eyebrow" style="align-self: center;">🔒 Top Secret // 2026 Edition</div>
+      <div style="font-size: 46px; margin-bottom: 10px;">🎁✨</div>
+      <h1 style="font-size: 36px; margin-bottom: 10px;">Ravi's 26th Year Wrapped</h1>
+      <p style="color: rgba(255,255,255,0.92); font-size: 15px; max-width: 300px;">
+        Your personalized year in review unlocks on <strong>December 17 at 12:01 AM</strong>.
+      </p>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="cdDays">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdHours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdMins">00</div>
+          <div class="time-label">Mins</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cdSecs">00</div>
+          <div class="time-label">Secs</div>
+        </div>
+      </div>
+
+      <div class="pill" style="align-self: center;">Come back on your birthday 🎂</div>
+    </div>
+
   <div class="glow-orb glow-orb-1"></div>
   <div class="glow-orb glow-orb-2"></div>
   <div class="corner-emoji" id="corner-emoji">✨</div>
@@ -952,6 +982,8 @@
     }
     draw();
   }
+
+  
 </script>
 
 
