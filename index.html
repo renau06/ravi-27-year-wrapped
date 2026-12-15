@@ -983,18 +983,24 @@
     draw();
   }
 
-    // Month is 0-indexed in JavaScript: 11 = December
-  // Unlocks December 17, 2026 at 12:01:00 AM local time
-  const unlockTime = new Date(2026, 11, 17, 0, 1, 0).getTime();
+  // Strictly 12:01:00 AM EST (05:01:00 UTC) regardless of viewer's location
+  const unlockTime = Date.UTC(2026, 11, 17, 5, 1, 0);
 
   function checkCountdown() {
     const lockScreen = document.getElementById("countdownLock");
+    if (!lockScreen) return;
+
+    // Secret preview bypass: add ?preview=true to the end of your URL to unlock anytime
+    if (window.location.search.includes("preview=true")) {
+      lockScreen.classList.add("unlocked");
+      return;
+    }
+
     const dEl = document.getElementById("cdDays");
     const hEl = document.getElementById("cdHours");
     const mEl = document.getElementById("cdMins");
     const sEl = document.getElementById("cdSecs");
-
-    if (!lockScreen || !dEl) return;
+    if (!dEl) return;
 
     const now = Date.now();
     const diff = unlockTime - now;
@@ -1017,6 +1023,7 @@
 
   checkCountdown();
   setInterval(checkCountdown, 1000);
+
 
 
   
