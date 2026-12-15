@@ -983,6 +983,42 @@
     draw();
   }
 
+    // Month is 0-indexed in JavaScript: 11 = December
+  // Unlocks December 17, 2026 at 12:01:00 AM local time
+  const unlockTime = new Date(2026, 11, 17, 0, 1, 0).getTime();
+
+  function checkCountdown() {
+    const lockScreen = document.getElementById("countdownLock");
+    const dEl = document.getElementById("cdDays");
+    const hEl = document.getElementById("cdHours");
+    const mEl = document.getElementById("cdMins");
+    const sEl = document.getElementById("cdSecs");
+
+    if (!lockScreen || !dEl) return;
+
+    const now = Date.now();
+    const diff = unlockTime - now;
+
+    if (diff <= 0) {
+      lockScreen.classList.add("unlocked");
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    dEl.textContent = String(days).padStart(2, "0");
+    hEl.textContent = String(hours).padStart(2, "0");
+    mEl.textContent = String(mins).padStart(2, "0");
+    sEl.textContent = String(secs).padStart(2, "0");
+  }
+
+  checkCountdown();
+  setInterval(checkCountdown, 1000);
+
+
   
 </script>
 
