@@ -423,6 +423,25 @@
       pointer-events: none;
       z-index: 25;
     }
+    .slides-wrapper {
+  padding-bottom: 108px !important;
+}
+
+  .spotify-dock {
+    position: absolute;
+    bottom: 24px;
+    left: 16px;
+    right: 16px;
+    z-index: 50;
+    display: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    background: #121212;
+  }
+  .spotify-dock.visible {
+    display: block;
+  }
   </style>
 </head>
 <body>
@@ -463,7 +482,7 @@
     </div>
 
     <!-- Slide 3 (Study -> Jazz) -->
-    <div class="slide" data-theme="theme-mint" data-emoji="🩺" data-vibe="jazz">
+    <div class="slide" data-theme="theme-mint" data-emoji="🩺" data-vibe="jazz" data-track="0fswN3BXxEMpHt0FMFkee5">
       <div class="eyebrow">Future MD</div>
       <p style="color: #ffffff;">You were married to the game for</p>
       <div class="big-stat">205,000+</div>
@@ -475,7 +494,7 @@
     </div>
 
     <!-- Slide 4 (Gym -> Hot One / High-Energy) -->
-    <div class="slide" data-theme="theme-coral" data-emoji="🏋️" data-vibe="gym">
+    <div class="slide" data-theme="theme-coral" data-emoji="🏋️" data-vibe="gym" data-track="2TmS5wJTfWrpFgakSSTdCi">
       <div class="eyebrow">Iron Therapy</div>
       <p style="color: #ffffff;">You spent</p>
       <div class="big-stat">12,000+</div>
@@ -484,7 +503,7 @@
     </div>
 
     <!-- Slide 5 (Gym -> Hot One / High-Energy) -->
-    <div class="slide" data-theme="theme-lilac" data-emoji="👀" data-vibe="gym">
+    <div class="slide" data-theme="theme-lilac" data-emoji="👀" data-vibe="gym" data-track="2TmS5wJTfWrpFgakSSTdCi">
       <div class="eyebrow">Gym Habits</div>
       <div class="clean-card">
         <h2 style="margin-bottom: 0;">And there was one muscle group you kept enjoying again, and again, and again...</h2>
@@ -492,7 +511,7 @@
     </div>
 
     <!-- Slide 6 (Gym -> Hot One / High-Energy) -->
-    <div class="slide" data-theme="theme-blue" data-emoji="💪" data-vibe="gym">
+    <div class="slide" data-theme="theme-blue" data-emoji="💪" data-vibe="gym" data-track="2TmS5wJTfWrpFgakSSTdCi">
       <div class="eyebrow">No Surprise Here</div>
       <p style="color: #ffffff;">Your favorite muscle group was</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
@@ -507,7 +526,7 @@
     </div>
 
     <!-- Slide 7 (Gym -> Hot One / High-Energy) -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="🦵" data-vibe="gym">
+    <div class="slide" data-theme="theme-yellow" data-emoji="🦵" data-vibe="gym" data-track="2TmS5wJTfWrpFgakSSTdCi">
       <div class="eyebrow">The Data Doesn't Lie</div>
       <div class="clean-card">
         <p style="margin-bottom: 0;">We pulled your metrics from the gym. Despite your love for pull day, your largest muscle group is...</p>
@@ -524,7 +543,7 @@
     </div>
 
     <!-- Slide 8 (Running -> Chaiyya Chaiyya / Driving Bollywood) -->
-    <div class="slide" data-theme="theme-lime" data-emoji="🏃" data-vibe="running">
+    <div class="slide" data-theme="theme-lime" data-emoji="🏃" data-vibe="running" data-track="5H4rKylLnO8KrmdXTRhj5s">
       <div class="eyebrow">Wait a Second...</div>
       <div class="clean-card">
         <h2 style="margin-bottom: 0;">Although a gym bro at heart, your cardio game was strong...</h2>
@@ -533,7 +552,7 @@
     </div>
 
     <!-- Slide 9 (Running -> Chaiyya Chaiyya / Driving Bollywood) -->
-    <div class="slide" data-theme="theme-mint" data-emoji="🏅" data-vibe="running">
+    <div class="slide" data-theme="theme-mint" data-emoji="🏅" data-vibe="running" data-track="5H4rKylLnO8KrmdXTRhj5s">
       <div class="eyebrow">Cardio Check</div>
       <div class="split-stats">
         <div class="stat-box">
@@ -551,7 +570,7 @@
     </div>
 
     <!-- Slide 10 -->
-    <div class="slide" data-theme="theme-blue" data-emoji="🌎" data-vibe="default">
+    <div class="slide" data-theme="theme-blue" data-emoji="🌎" data-vibe="default" data-track="6AdLyvisRKHLAwARaZMGr6">
       <div class="eyebrow">World Tour</div>
       <div class="split-stats">
         <div class="stat-box">
@@ -581,7 +600,7 @@
     </div>
 
     <!-- Slide 11 -->
-    <div class="slide" data-theme="theme-yellow" data-emoji="🗽" data-vibe="default">
+    <div class="slide" data-theme="theme-yellow" data-emoji="🗽" data-vibe="default" data-track="6AdLyvisRKHLAwARaZMGr6">
       <div class="eyebrow">Home Away From Home</div>
       <p>Your top city was no shock...</p>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
@@ -596,7 +615,7 @@
     </div>
 
     <!-- Slide 12 -->
-    <div class="slide" data-theme="theme-coral" data-emoji="🌯" data-vibe="default">
+    <div class="slide" data-theme="theme-coral" data-emoji="🌯" data-vibe="default" data-track="41L3O37CECZt3N7ziG2z7l">
       <div class="eyebrow">Your Top Eat</div>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
@@ -614,7 +633,7 @@
     </div>
 
     <!-- Slide 13 -->
-    <div class="slide" data-theme="theme-lime" data-emoji="🍽️" data-vibe="default">
+    <div class="slide" data-theme="theme-lime" data-emoji="🍽️" data-vibe="default" data-track="41L3O37CECZt3N7ziG2z7l">
       <div class="eyebrow">Top 5 Beli Tracks</div>
       <p style="font-size: 14px; margin-bottom: 8px;">Highest rated</p>
       <div class="card-list">
@@ -642,7 +661,7 @@
     </div>
 
     <!-- Slide 14 (Nelly Slide with Direct Photo Link to Video) -->
-    <div class="slide" data-theme="theme-lilac" data-emoji="🐶" data-vibe="default">
+    <div class="slide" data-theme="theme-lilac" data-emoji="🐶" data-vibe="default" data-track="2aGw77pZqli064JiPuXYRi">
       <div class="eyebrow">Your Top Collab of 2026</div>
       <div class="reveal-wrapper" onclick="revealCard(event, this)">
         <div class="reveal-box">
@@ -672,6 +691,21 @@
       </div>
       <button type="button" class="pill replay-btn" style="margin-top: 16px;" onclick="restartWrapped(event)">↻ Replay Wrapped</button>
     </div>
+    
+    <div id="spotifyDock" class="spotify-dock" onclick="event.stopPropagation()">
+      <iframe
+        id="spotifyFrame"
+        style="border-radius:12px; display:block;"
+        src=""
+        width="100%"
+        height="80"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
 
   </div>
 
